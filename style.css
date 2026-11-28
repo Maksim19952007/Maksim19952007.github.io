@@ -240,6 +240,15 @@ strong {
   min-width: 0;
 }
 
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+  border: 1px solid rgba(87, 168, 242, 0.35);
+  box-shadow: 0 0 60px rgba(87, 168, 242, 0.15);
+}
+
 .hero-form-card {
   background: var(--card);
   border: 1px solid rgba(87, 168, 242, 0.35);
