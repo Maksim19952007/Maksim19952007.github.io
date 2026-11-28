@@ -11,7 +11,7 @@
   <meta property="og:title" content="Монтажная пена в Уфе — от 370 ₽ за баллон, оптом и в розницу">
   <meta property="og:description" content="Технониколь 65 зимняя и огнестойкая пена от производителя окон. Баллон 400 ₽, коробка 4 800 ₽, опт от 370 ₽. Самовывоз сегодня в центре Уфы.">
   <meta property="og:url" content="https://termooknaufa.ru/montazhnaya-pena.html">
-  <meta property="og:image" content="https://termooknaufa.ru/assets/logo-icon.png">
+  <meta property="og:image" content="https://termooknaufa.ru/assets/pena-hero.jpg">
   <link rel="canonical" href="https://termooknaufa.ru/montazhnaya-pena.html">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -229,6 +229,20 @@
       </div>
     </section>
 
+    <section class="section" id="works">
+      <div class="container">
+        <h2>Наши работы</h2>
+        <p class="section-desc">Монтажная пена Технониколь 65 зимняя в наличии на складе в Уфе</p>
+        <div class="works-slider-wrap">
+          <button type="button" class="works-arrow" id="works-prev" aria-label="Предыдущие фото">&#8592;</button>
+          <div class="works-slider" id="works-slider">
+            <img src="assets/pena-work-01.jpg" alt="Монтажная пена Технониколь 65 зимняя — баллон за 400 рублей в наличии в Уфе" class="works-img" loading="lazy">
+          </div>
+          <button type="button" class="works-arrow" id="works-next" aria-label="Следующие фото">&#8594;</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section section-tint" id="reviews">
       <div class="container">
         <h2>Отзывы клиентов</h2>
@@ -345,6 +359,10 @@
     </section>
   </main>
 
+  <div class="lightbox" id="lightbox" hidden>
+    <img src="" alt="">
+  </div>
+
   <div class="call-modal" id="call-modal" hidden>
     <div class="call-modal-card">
       <button type="button" class="call-modal-close" id="call-modal-close" aria-label="Закрыть">&#10005;</button>
@@ -421,6 +439,37 @@
     var callModal = document.getElementById('call-modal');
     var callButtons = document.querySelectorAll('[data-call-modal]');
 
+    var worksSlider = document.getElementById('works-slider');
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = lightbox.querySelector('img');
+
+    function worksStep() {
+      var img = worksSlider.querySelector('.works-img');
+      return img ? img.getBoundingClientRect().width + 16 : 320;
+    }
+
+    document.getElementById('works-prev').addEventListener('click', function () {
+      worksSlider.scrollBy({ left: -worksStep(), behavior: 'smooth' });
+    });
+
+    document.getElementById('works-next').addEventListener('click', function () {
+      worksSlider.scrollBy({ left: worksStep(), behavior: 'smooth' });
+    });
+
+    worksSlider.addEventListener('click', function (e) {
+      if (!e.target.classList.contains('works-img')) return;
+      lightboxImg.src = e.target.src;
+      lightboxImg.alt = e.target.alt;
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
+
+    lightbox.addEventListener('click', function () {
+      lightbox.hidden = true;
+      lightboxImg.src = '';
+      document.body.style.overflow = '';
+    });
+
     function closeCallModal() {
       callModal.hidden = true;
       document.body.style.overflow = '';
@@ -440,6 +489,11 @@
     });
 
     document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lightbox.hidden) {
+        lightbox.hidden = true;
+        lightboxImg.src = '';
+        document.body.style.overflow = '';
+      }
       if (e.key === 'Escape' && !callModal.hidden) {
         closeCallModal();
       }
