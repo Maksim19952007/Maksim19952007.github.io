@@ -368,6 +368,7 @@ h2 {
   scroll-behavior: smooth;
   scrollbar-width: none;
   min-width: 0;
+  flex: 1;
 }
 
 .works-slider::-webkit-scrollbar {
