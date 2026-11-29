@@ -962,7 +962,9 @@ h2 {
   margin-top: 20px;
 }
 
-.pena-link-block {
+.pena-link-block,
+.steklo-link-block,
+.setki-link-block {
   margin-top: 36px;
 }
 
