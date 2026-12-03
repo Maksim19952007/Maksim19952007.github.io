@@ -126,6 +126,10 @@
               <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required>
               <input type="tel" name="phone" placeholder="Ваш телефон" autocomplete="tel" required>
               <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+              <label class="consent">
+                <input type="checkbox" name="consent" value="yes" required>
+                <span>Согласен на <a href="privacy-policy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
+              </label>
               <button type="submit" class="btn">Узнать цену</button>
             </form>
             <p class="lead-status" hidden></p>
@@ -544,10 +548,14 @@
           <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required>
           <input type="tel" name="phone" placeholder="Ваш телефон" autocomplete="tel" required>
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+          <label class="consent">
+            <input type="checkbox" name="consent" value="yes" required>
+            <span>Согласен на <a href="privacy-policy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
+          </label>
           <button type="submit" class="btn">Оставить заявку</button>
         </form>
         <p class="lead-status" id="lead-status" hidden></p>
-        <p class="lead-note">Никакого спама — один звонок по вашему запросу. Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        <p class="lead-note">Никакого спама — один звонок по вашему запросу. Подробности — в <a href="privacy-policy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</p>
         <div class="contacts-grid contacts-4">
           <div class="contact-card">
             <h3><b>Телефон</b></h3>
@@ -593,7 +601,7 @@
         <img src="assets/logo-icon.png" alt="Логотип ТермоОкна" class="footer-logo" loading="lazy">
         <div class="footer-brand-text">
           <p class="footer-name">ТермоОкна</p>
-          <p>Пластиковые окна от завода. © 2026</p>
+          <p>Пластиковые окна от завода. © 2026 · <a href="privacy-policy.html" class="footer-policy-link">Политика конфиденциальности</a></p>
         </div>
       </div>
       <a href="tel:+79174552960">+7 (917) 455-29-60</a>
