@@ -405,6 +405,29 @@
     </div>
   </div>
 
+
+  <div class="popup-lead" id="popup-lead" hidden>
+    <div class="popup-lead-card">
+      <button type="button" class="popup-lead-close" id="popup-lead-close" aria-label="Закрыть">&#10005;</button>
+      <span class="call-modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a2 2 0 0 1 2-2h3.28a1 1 0 0 1 .95.68l1.5 4.49a1 1 0 0 1-.5 1.21l-2.26 1.13a11.04 11.04 0 0 0 5.52 5.52l1.13-2.26a1 1 0 0 1 1.21-.5l4.49 1.5a1 1 0 0 1 .68.95V19a2 2 0 0 1-2 2h-1C9.72 21 3 14.28 3 6V5z"/></svg>
+      </span>
+      <h3>Не передумали? <mark>Перезвоним вам сами</mark></h3>
+      <p class="call-modal-text popup-lead-text">Оставьте имя и телефон — рассчитаем стоимость по заводским ценам и перезвоним в удобное время. Никакого спама: один звонок по вашему запросу.</p>
+      <form class="lead-form" action="https://formspree.io/f/meagedaj" method="POST">
+        <input type="text" name="name" placeholder="Ваше имя" autocomplete="name" required>
+        <input type="tel" name="phone" placeholder="Ваш телефон" autocomplete="tel" required>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+        <label class="consent">
+          <input type="checkbox" name="consent" value="yes" required>
+          <span>Согласен на <a href="privacy-policy.html" target="_blank" rel="noopener">обработку персональных данных</a></span>
+        </label>
+        <button type="submit" class="btn">Перезвоните мне</button>
+      </form>
+      <p class="lead-status" hidden></p>
+      <p class="lead-note">Никакого спама — один звонок по вашему запросу. Подробности — в <a href="privacy-policy.html" target="_blank" rel="noopener">политике конфиденциальности</a>.</p>
+    </div>
+  </div>
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -532,6 +555,55 @@
       lightboxImg.src = '';
       document.body.style.overflow = '';
     });
-  </script>
+
+    var popupLead = document.getElementById('popup-lead');
+
+    function closePopupLead() {
+      popupLead.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    function showPopupLead() {
+      try {
+        if (sessionStorage.getItem('popupLeadShown') === '1') return;
+      } catch (err) {
+        return;
+      }
+      if (!popupLead.hidden) return;
+      var callModalEl = document.getElementById('call-modal');
+      if (callModalEl && !callModalEl.hidden) return;
+      var lightboxEl = document.getElementById('lightbox');
+      if (lightboxEl && !lightboxEl.hidden) return;
+      var contactsForm = document.querySelector('#contacts .lead-form');
+      if (contactsForm) {
+        var rect = contactsForm.getBoundingClientRect();
+        var viewportCenter = window.innerHeight / 2;
+        if (rect.top < viewportCenter && rect.bottom > 0) return;
+      }
+      var anyFocused = document.activeElement;
+      if (anyFocused && anyFocused.closest && anyFocused.closest('.lead-form')) return;
+      popupLead.hidden = false;
+      document.body.style.overflow = 'hidden';
+      try {
+        sessionStorage.setItem('popupLeadShown', '1');
+      } catch (err) {}
+    }
+
+    document.getElementById('popup-lead-close').addEventListener('click', closePopupLead);
+
+    popupLead.addEventListener('click', function (e) {
+      if (e.target === popupLead) closePopupLead();
+    });
+
+    var popupForm = popupLead.querySelector('.lead-form');
+    popupForm.addEventListener('submit', function () {
+      setTimeout(closePopupLead, 3000);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !popupLead.hidden) closePopupLead();
+    });
+
+    setTimeout(showPopupLead, 45000);  </script>
 </body>
 </html>
