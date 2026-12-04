@@ -1628,7 +1628,7 @@ h2 {
   text-align: left;
 }
 
-.popup-lead-card .lead-form input {
+.popup-lead-card .lead-form input:not([type="checkbox"]) {
   width: 100%;
   box-sizing: border-box;
 }
