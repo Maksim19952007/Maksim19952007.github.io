@@ -1671,16 +1671,16 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #046ef4, #572dff);
-  color: #fff;
+  overflow: hidden;
   text-decoration: none;
   box-shadow: 0 6px 20px rgba(4, 110, 244, 0.45);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .max-float img {
-  width: 40px;
-  height: 40px;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
   display: block;
 }
 
@@ -1700,8 +1700,9 @@ h2 {
   }
 
   .max-float img {
-    width: 36px;
-    height: 36px;
+    width: 112%;
+    height: 112%;
+    flex-shrink: 0;
   }
 
   .max-float:hover {
