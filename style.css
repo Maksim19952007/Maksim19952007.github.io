@@ -1564,7 +1564,7 @@ h2 {
 .popup-lead-card {
   position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 540px;
   max-height: calc(100vh - 48px);
   overflow-y: auto;
   background: var(--card);
@@ -1622,8 +1622,20 @@ h2 {
 .popup-lead-card .lead-form {
   margin-top: 20px;
   display: grid;
+  grid-template-columns: 1fr;
+  max-width: none;
   gap: 12px;
   text-align: left;
+}
+
+.popup-lead-card .lead-form input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.popup-lead-card .lead-form button {
+  width: 100%;
+  grid-column: 1 / -1;
 }
 
 .popup-lead-card .lead-status {
@@ -1634,6 +1646,7 @@ h2 {
 .popup-lead-card .lead-note {
   margin-top: 10px;
   font-size: 12.5px;
+  max-width: none;
 }
 
 @media (max-width: 560px) {
