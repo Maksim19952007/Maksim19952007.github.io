@@ -1673,12 +1673,15 @@ h2 {
   justify-content: center;
   background: linear-gradient(135deg, #046ef4, #572dff);
   color: #fff;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.5px;
   text-decoration: none;
   box-shadow: 0 6px 20px rgba(4, 110, 244, 0.45);
   transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.max-float img {
+  width: 40px;
+  height: 40px;
+  display: block;
 }
 
 .max-float:hover {
@@ -1694,6 +1697,11 @@ h2 {
     width: 56px;
     height: 56px;
     right: 14px;
+  }
+
+  .max-float img {
+    width: 36px;
+    height: 36px;
   }
 
   .max-float:hover {
