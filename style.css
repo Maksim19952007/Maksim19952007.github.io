@@ -1682,6 +1682,7 @@ h2 {
   height: 112%;
   object-fit: cover;
   display: block;
+  flex-shrink: 0;
 }
 
 .max-float:hover {
