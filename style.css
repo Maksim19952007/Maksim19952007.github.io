@@ -1686,6 +1686,29 @@ h2 {
   box-shadow: 0 8px 26px rgba(4, 110, 244, 0.6);
 }
 
+@keyframes max-online-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+.max-online-dot {
+  animation: max-online-blink 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .max-online-dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 979px) {
+  .max-online {
+    top: auto !important;
+    bottom: 84px !important;
+    right: 12px !important;
+  }
+}
+
 @media (max-width: 979px) {
   .max-float {
     top: auto !important;
