@@ -663,6 +663,41 @@
       if (e.key === 'Escape' && !popupLead.hidden) closePopupLead();
     });
 
+    var onlineBadge = document.querySelector('.max-online');
+    if (onlineBadge) {
+      var dotEl = onlineBadge.querySelector('.max-online-dot');
+      var labelEl = onlineBadge.querySelector('.max-online-label');
+      function updateOnlineBadge() {
+        var hour = new Date().getHours();
+        var isOnline = hour >= 8 && hour < 21;
+        if (isOnline) {
+          dotEl.style.background = '#2ecc71';
+          dotEl.style.boxShadow = '0 0 6px #2ecc71';
+          dotEl.style.animation = '';
+          dotEl.style.animationName = '';
+          labelEl.textContent = 'Мы сейчас онлайн';
+          onlineBadge.style.cursor = 'default';
+          onlineBadge.classList.remove('is-offline');
+          onlineBadge.title = '';
+        } else {
+          dotEl.style.background = '#f5b942';
+          dotEl.style.boxShadow = '0 0 6px #f5b942';
+          dotEl.style.animation = 'none';
+          labelEl.textContent = 'Оставьте заявку — перезвоним';
+          onlineBadge.style.cursor = 'pointer';
+          onlineBadge.classList.add('is-offline');
+          onlineBadge.title = 'Перейти к заявке';
+        }
+      }
+      updateOnlineBadge();
+      setInterval(updateOnlineBadge, 60000);
+      onlineBadge.addEventListener('click', function () {
+        if (onlineBadge.classList.contains('is-offline')) {
+          var contactsSec = document.getElementById('contacts');
+          if (contactsSec) contactsSec.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
     setTimeout(showPopupLead, 45000);  </script>
 </body>
 </html>
