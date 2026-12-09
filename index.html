@@ -857,7 +857,10 @@
         }
       });
     }
-    setTimeout(showPopupLead, 45000);
+    document.addEventListener('mouseout', function (e) {
+      if (performance.now() < 10000) return;
+      if (e.relatedTarget === null && e.clientY <= 0) showPopupLead();
+    });    setTimeout(showPopupLead, 45000);
   </script>
 </body>
 </html>
