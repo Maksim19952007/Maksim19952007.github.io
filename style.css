@@ -1719,3 +1719,17 @@ h2 {
     right: 14px !important;
   }
 }
+
+.wa-float:hover {
+  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.6);
+}
+
+@media (max-width: 979px) {
+  .wa-float {
+    top: auto !important;
+    bottom: 124px !important;
+    right: 14px !important;
+    width: 56px !important;
+    height: 56px !important;
+  }
+}
