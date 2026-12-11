@@ -1747,7 +1747,7 @@ h2 {
   min-width: 0;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 7 * 16px) / 8);
+  grid-auto-columns: calc((100% - 3 * 16px) / 4);
   gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -1761,7 +1761,7 @@ h2 {
 
 .video-card {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 9 / 16;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -1784,6 +1784,6 @@ h2 {
 
 @media (max-width: 560px) {
   .videos-slider {
-    grid-auto-columns: calc(100% - 8px);
+    grid-auto-columns: min(calc(100vw - 120px), 340px);
   }
 }
