@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -327,6 +327,46 @@
       </div>
     </section>
 
+    <section class="section section-alt" id="videos">
+      <div class="container">
+        <h2>Видео отчет наших работ</h2>
+        <p class="section-desc">Настоящие видео с наших объектов: так выглядит обшивка и утепление балконов и лоджий вживую.</p>
+        <div class="videos-slider-wrap">
+          <button type="button" class="works-arrow" id="videos-prev" aria-label="Предыдущие видео">&#8592;</button>
+          <div class="videos-slider" id="videos-slider">
+            <div class="video-card">
+              <iframe src="https://vk.ru/video_ext.php?oid=-218680150&amp;id=456239021&amp;hd=2" title="Видео отчет наших работ 1" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe>
+            </div>
+            <div class="video-card">
+              <iframe src="https://vk.ru/video_ext.php?oid=-218680150&amp;id=456239027&amp;hd=2" title="Видео отчет наших работ 2" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe>
+            </div>
+            <div class="video-card">
+              <iframe src="https://vk.ru/video_ext.php?oid=-218680150&amp;id=456239025&amp;hd=2" title="Видео отчет наших работ 3" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe>
+            </div>
+            <div class="video-card">
+              <iframe src="https://vk.ru/video_ext.php?oid=-218680150&amp;id=456239019&amp;hd=2" title="Видео отчет наших работ 4" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe>
+            </div>
+            <div class="video-card">
+              <iframe src="https://vk.ru/video_ext.php?oid=-218680150&amp;id=456239020&amp;hd=2" title="Видео отчет наших работ 5" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe>
+            </div>
+            <div class="video-card">
+              <iframe src="https://vk.ru/video_ext.php?oid=-218680150&amp;id=456239024&amp;hd=2" title="Видео отчет наших работ 6" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe>
+            </div>
+            <div class="video-card">
+              <iframe src="https://vk.ru/video_ext.php?oid=-218680150&amp;id=456239023&amp;hd=2" title="Видео отчет наших работ 7" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe>
+            </div>
+            <div class="video-card">
+              <iframe src="https://vk.ru/video_ext.php?oid=-218680150&amp;id=456239026&amp;hd=2" title="Видео отчет наших работ 8" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe>
+            </div>
+            <div class="video-card">
+              <iframe src="https://vk.ru/video_ext.php?oid=-218680150&amp;id=456239022&amp;hd=2" title="Видео отчет наших работ 9" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen frameborder="0"></iframe>
+            </div>
+          </div>
+          <button type="button" class="works-arrow" id="videos-next" aria-label="Следующие видео">&#8594;</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="faq">
       <div class="container">
         <h2>Частые вопросы</h2>
@@ -605,6 +645,20 @@
     document.addEventListener('mouseout', function (e) {
       if (performance.now() < 10000) return;
       if (e.relatedTarget === null && e.clientY <= 0) showPopupLead();
-    });    setTimeout(showPopupLead, 45000);  </script>
+    });    var videosSlider = document.getElementById('videos-slider');
+
+    function videosPageWidth() {
+      return videosSlider.clientWidth;
+    }
+
+    document.getElementById('videos-prev').addEventListener('click', function () {
+      videosSlider.scrollBy({ left: -videosPageWidth(), behavior: 'smooth' });
+    });
+
+    document.getElementById('videos-next').addEventListener('click', function () {
+      videosSlider.scrollBy({ left: videosPageWidth(), behavior: 'smooth' });
+    });
+
+    setTimeout(showPopupLead, 45000);  </script>
 </body>
 </html>
