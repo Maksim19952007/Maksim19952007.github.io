@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -367,6 +367,28 @@
       </div>
     </section>
 
+    <section class="section section-tint" id="gallery">
+      <div class="container">
+        <h2>Фото наших работ</h2>
+        <p class="section-desc">Реальные объекты, которые мы обшили и утеплили. Нажмите на фото — откроется весь альбом объекта, листать можно стрелками.</p>
+        <div class="gallery-slider-wrap">
+          <button type="button" class="works-arrow" id="gallery-prev" aria-label="Предыдущие фото">&#8592;</button>
+          <div class="gallery-grid" id="gallery-grid">
+            <div class="gallery-item"><img src="assets/pravda-work-01.jpg" alt="Готовый балкон с обшивкой вагонкой и шкафами — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
+            <div class="gallery-item"><img src="assets/pravda-work-02.jpg" alt="Шкафы с жалюзийными дверцами на балконе — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
+            <div class="gallery-item"><img src="assets/pravda-work-03.jpg" alt="Обшивка балкона вагонкой, встроенные шкафы — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
+            <div class="gallery-item"><img src="assets/pravda-work-04.jpg" alt="Отделка балкона вагонкой у окна — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
+            <div class="gallery-item"><img src="assets/pravda-work-05.jpg" alt="Откидной столик на балконе с обшивкой вагонкой — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
+            <div class="gallery-item"><img src="assets/pravda-work-06.jpg" alt="Потолок с подсветкой на обшитом балконе — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
+            <div class="gallery-item"><img src="assets/pravda-work-07.jpg" alt="Стены из вагонки и пол с ламинатом на балконе — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
+            <div class="gallery-item"><img src="assets/pravda-work-08.jpg" alt="Пол с ламинатом на обшитом балконе — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
+            <div class="gallery-item"><img src="assets/pravda-work-09.jpg" alt="Встроенный шкаф с жалюзи на балконе — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
+          </div>
+          <button type="button" class="works-arrow" id="gallery-next" aria-label="Следующие фото">&#8594;</button>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="faq">
       <div class="container">
         <h2>Частые вопросы</h2>
@@ -428,6 +450,17 @@
       </div>
     </section>
   </main>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрыть">&#10005;</button>
+    <button type="button" class="lightbox-arrow lightbox-arrow-prev" id="lightbox-prev" aria-label="Предыдущее фото">&#8592;</button>
+    <img src="" alt="" id="lightbox-img">
+    <button type="button" class="lightbox-arrow lightbox-arrow-next" id="lightbox-next" aria-label="Следующее фото">&#8594;</button>
+    <div class="lightbox-caption">
+      <span class="lightbox-caption-text" id="lightbox-caption-text"></span>
+      <span class="lightbox-counter" id="lightbox-counter"></span>
+    </div>
+  </div>
 
   <div class="call-modal" id="call-modal" hidden>
     <div class="call-modal-card">
@@ -645,7 +678,78 @@
     document.addEventListener('mouseout', function (e) {
       if (performance.now() < 10000) return;
       if (e.relatedTarget === null && e.clientY <= 0) showPopupLead();
-    });    var videosSlider = document.getElementById('videos-slider');
+    });    var photoAlbums = {
+      pravda: [
+        { src: 'assets/pravda-work-01.jpg', alt: 'Готовый балкон с обшивкой вагонкой и шкафами — Уфа, улица Правды, 39/1' },
+        { src: 'assets/pravda-work-02.jpg', alt: 'Шкафы с жалюзийными дверцами на балконе — Уфа, улица Правды, 39/1' },
+        { src: 'assets/pravda-work-03.jpg', alt: 'Обшивка балкона вагонкой, встроенные шкафы — Уфа, улица Правды, 39/1' },
+        { src: 'assets/pravda-work-04.jpg', alt: 'Отделка балкона вагонкой у окна — Уфа, улица Правды, 39/1' },
+        { src: 'assets/pravda-work-05.jpg', alt: 'Откидной столик на балконе с обшивкой вагонкой — Уфа, улица Правды, 39/1' },
+        { src: 'assets/pravda-work-06.jpg', alt: 'Потолок с подсветкой на обшитом балконе — Уфа, улица Правды, 39/1' },
+        { src: 'assets/pravda-work-07.jpg', alt: 'Стены из вагонки и пол с ламинатом на балконе — Уфа, улица Правды, 39/1' },
+        { src: 'assets/pravda-work-08.jpg', alt: 'Пол с ламинатом на обшитом балконе — Уфа, улица Правды, 39/1' },
+        { src: 'assets/pravda-work-09.jpg', alt: 'Встроенный шкаф с жалюзи на балконе — Уфа, улица Правды, 39/1' }
+      ]
+    };
+
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightbox-img');
+    var lightboxCaptionText = document.getElementById('lightbox-caption-text');
+    var lightboxCounter = document.getElementById('lightbox-counter');
+    var currentAlbum = null;
+    var currentIndex = 0;
+
+    function openLightbox(albumKey, index) {
+      currentAlbum = photoAlbums[albumKey];
+      currentIndex = index;
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      showLightboxPhoto();
+    }
+
+    function showLightboxPhoto() {
+      var photo = currentAlbum[currentIndex];
+      lightboxImg.src = photo.src;
+      lightboxImg.alt = photo.alt;
+      lightboxCaptionText.textContent = photo.alt;
+      lightboxCounter.textContent = 'Фото ' + (currentIndex + 1) + ' из ' + currentAlbum.length;
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    function stepLightbox(delta) {
+      var len = currentAlbum.length;
+      currentIndex = (currentIndex + delta + len) % len;
+      showLightboxPhoto();
+    }
+
+    document.querySelectorAll('#gallery-grid .gallery-item img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        var albumKey = img.getAttribute('data-album');
+        var items = Array.prototype.slice.call(document.querySelectorAll('#gallery-grid .gallery-item img[data-album="' + albumKey + '"]'));
+        openLightbox(albumKey, items.indexOf(img));
+      });
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', function () { stepLightbox(-1); });
+    document.getElementById('lightbox-next').addEventListener('click', function () { stepLightbox(1); });
+
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (lightbox.hidden) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+      if (e.key === 'ArrowRight') stepLightbox(1);
+    });
+
+    var videosSlider = document.getElementById('videos-slider');
 
     function videosPageWidth() {
       return videosSlider.clientWidth;
