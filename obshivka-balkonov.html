@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -370,21 +370,18 @@
     <section class="section section-tint" id="gallery">
       <div class="container">
         <h2>Фото наших работ</h2>
-        <p class="section-desc">Реальные объекты, которые мы обшили и утеплили. Нажмите на фото — откроется весь альбом объекта, листать можно стрелками.</p>
-        <div class="gallery-slider-wrap">
-          <button type="button" class="works-arrow" id="gallery-prev" aria-label="Предыдущие фото">&#8592;</button>
-          <div class="gallery-grid" id="gallery-grid">
-            <div class="gallery-item"><img src="assets/pravda-work-01.jpg" alt="Готовый балкон с обшивкой вагонкой и шкафами — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
-            <div class="gallery-item"><img src="assets/pravda-work-02.jpg" alt="Шкафы с жалюзийными дверцами на балконе — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
-            <div class="gallery-item"><img src="assets/pravda-work-03.jpg" alt="Обшивка балкона вагонкой, встроенные шкафы — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
-            <div class="gallery-item"><img src="assets/pravda-work-04.jpg" alt="Отделка балкона вагонкой у окна — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
-            <div class="gallery-item"><img src="assets/pravda-work-05.jpg" alt="Откидной столик на балконе с обшивкой вагонкой — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
-            <div class="gallery-item"><img src="assets/pravda-work-06.jpg" alt="Потолок с подсветкой на обшитом балконе — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
-            <div class="gallery-item"><img src="assets/pravda-work-07.jpg" alt="Стены из вагонки и пол с ламинатом на балконе — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
-            <div class="gallery-item"><img src="assets/pravda-work-08.jpg" alt="Пол с ламинатом на обшитом балконе — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
-            <div class="gallery-item"><img src="assets/pravda-work-09.jpg" alt="Встроенный шкаф с жалюзи на балконе — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy"></div>
+        <p class="section-desc">Каждая папка — фото одного нашего объекта. Нажмите на папку — откроется весь альбом, внутри можно листать стрелками.</p>
+        <div class="albums-grid" id="albums-grid">
+          <div class="album-card">
+            <div class="album-cover">
+              <img src="assets/pravda-work-01.jpg" alt="Готовый балкон с обшивкой вагонкой и шкафами — Уфа, улица Правды, 39/1" data-album="pravda" loading="lazy">
+              <span class="album-badge">9 фото</span>
+            </div>
+            <div class="album-caption">
+              <b>Обшивка и утепление балкона</b>
+              <span class="album-meta">Уфа, улица Правды, 39/1</span>
+            </div>
           </div>
-          <button type="button" class="works-arrow" id="gallery-next" aria-label="Следующие фото">&#8594;</button>
         </div>
       </div>
     </section>
@@ -726,11 +723,10 @@
       showLightboxPhoto();
     }
 
-    document.querySelectorAll('#gallery-grid .gallery-item img').forEach(function (img) {
-      img.addEventListener('click', function () {
-        var albumKey = img.getAttribute('data-album');
-        var items = Array.prototype.slice.call(document.querySelectorAll('#gallery-grid .gallery-item img[data-album="' + albumKey + '"]'));
-        openLightbox(albumKey, items.indexOf(img));
+    document.querySelectorAll('#albums-grid .album-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var albumKey = card.querySelector('img[data-album]').getAttribute('data-album');
+        openLightbox(albumKey, 0);
       });
     });
 
